@@ -32,10 +32,20 @@ public class SecurityConfig {
                 )
                 // 3️⃣ Authorization rules
                 .authorizeHttpRequests(auth -> auth
+                        // Auth endpoints - public access
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/signup").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/refresh").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/auth/logout").permitAll()
+
+                        // Demo endpoints - public access (for testing AOP)
+                        .requestMatchers(HttpMethod.GET, "/demo/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/demo/**").permitAll()
+
+                        // Health check
                         .requestMatchers("/actuator/health").permitAll()
+
+                        // Everything else requires authentication
                         .anyRequest().authenticated()
                 )
 
