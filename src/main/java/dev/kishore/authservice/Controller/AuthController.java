@@ -39,6 +39,13 @@ public class AuthController {
         );
     }
 
+    // ===================== OAUTH LOGIN =================
+    @PostMapping("/oauth/google")
+    public ResponseEntity<Map<String, Object>> oauthGoogleLogin(
+            @RequestBody OAuthLoginRequestDto request) {
+        return authService.oauthGoogleLogin(request.getIdToken());
+    }
+
     // ===================== TEST (PROTECTED) ===========
     @PostMapping("/test")
     public String test() {
