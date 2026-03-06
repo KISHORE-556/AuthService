@@ -81,6 +81,7 @@ public class AuthService {
                     .body(Map.of("error", "Google token does not contain email"));
         }
 
+        // Enforce the expected Google OAuth client ID when configured.
         if (googleClientId != null && !googleClientId.isBlank() && !googleClientId.equals(audience)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Google token audience mismatch"));
